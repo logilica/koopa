@@ -79,16 +79,22 @@ public class CobolGrammar extends CobolBaseGrammar {
               plus(
                 sourceUnit()
               ),
-              sequence(
-                copybookHoldingData(),
-                optional(
-                  dataDivision()
-                ),
-                optional(
-                  procedureDivision()
+              star(
+                choice(
+                  sequence(
+                    copybookHoldingData(),
+                    optional(
+                      dataDivision()
+                    ),
+                    optional(
+                      procedureDivision()
+                    )
+                  ),
+                  notEmpty(
+                    copybookHoldingBehaviour()
+                  )
                 )
-              ),
-              copybookHoldingBehaviour()
+              )
             ),
             optional(
               eof()

@@ -11,3 +11,12 @@ target copybook;
 +[ 02  FIELD-A  PIC X.
    PROCEDURE DIVISION.
        DISPLAY FIELD-A. ]
+
+# Data entries and procedure code taking turns in one member
++[ 01  FIELD-A  PIC X.
+   PARA-1.
+       DISPLAY FIELD-A. ]
+
++[ DISPLAY FIELD-A.
+   01  FIELD-A  PIC X.
+   DISPLAY FIELD-A. ]

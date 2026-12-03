@@ -31,8 +31,9 @@ def %nokeywords copybook =
     (copyStatement)*
     
     ( (sourceUnit)+
-    | copybookHoldingData [dataDivision] [procedureDivision]
-    | copybookHoldingBehaviour
+    | ( copybookHoldingData [dataDivision] [procedureDivision]
+      | %notempty (copybookHoldingBehaviour)
+      )*
     )
     
     [eof]
