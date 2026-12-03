@@ -3469,6 +3469,7 @@ def thenBranch =
     [THEN] (
       nestedStatements
     | nestedStatements : (statement : nextSentenceStatement)
+    | %at (ELSE | END-IF)
     )
 end
 

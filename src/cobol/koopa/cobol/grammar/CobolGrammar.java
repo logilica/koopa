@@ -14657,6 +14657,12 @@ public class CobolGrammar extends CobolBaseGrammar {
                 as("statement",
                   nextSentenceStatement()
                 )
+              ),
+              at(
+                choice(
+                  keyword("ELSE"),
+                  keyword("END-IF")
+                )
               )
             )
           )

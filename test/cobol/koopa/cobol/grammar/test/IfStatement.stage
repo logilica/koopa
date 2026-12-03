@@ -151,3 +151,14 @@ target ifStatement;
    ELSE
      DISPLAY BAD
    END-IF ]
+
+# Empty then branch, e.g. when its statements come from a preprocessor include
++[ IF 1 < 2
+   END-IF ]
+
++[ IF 1 < 2
+   ELSE
+     DISPLAY BAD
+   END-IF ]
+
+-[ IF 1 < 2 ]
