@@ -173,3 +173,14 @@ target ifStatement;
 +[ IF A $LT B THEN
      DISPLAY GOOD
    END-IF ]
+
+# CICS values in a condition, also when named by a keyword
++[ IF A = DFHRESP(NORMAL)
+     DISPLAY GOOD
+   END-IF ]
+
++[ IF A = 0 AND (B = DFHVALUE ( START ) )
+     DISPLAY GOOD
+   ELSE
+     DISPLAY BAD
+   END-IF ]

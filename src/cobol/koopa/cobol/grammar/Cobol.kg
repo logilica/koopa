@@ -1571,8 +1571,8 @@ def valueOf =
 end
 
 # Cfr. a.o. http://ibmmainframes.com/post-55387.html
-def cicsValue =
-    (DFHVALUE | DFHRESP) '(' justAName ')'
+def %nokeywords cicsValue =
+    (DFHVALUE | DFHRESP) '(' (justAName | keyword) ')'
 end
 
 # See https://sourceforge.net/p/open-cobol/manual/, page 5-15.
@@ -5229,8 +5229,9 @@ end
 private def relationOperand =
     ( figurativeConstant: (NULL | NULLS)
     | addressOf
-    | identifier  (%not moreArithmeticOp)
+    | identifier  (%not (moreArithmeticOp | '('))
     | literal     (%not moreArithmeticOp)
+    | cicsValue
     | arithmeticExpression
     )
 end

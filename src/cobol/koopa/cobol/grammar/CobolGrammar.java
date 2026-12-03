@@ -6426,7 +6426,7 @@ public class CobolGrammar extends CobolBaseGrammar {
     
     public ParserCombinator cicsValue() {
       if (cicsValueParser == null) {
-        FutureParser future = scoped("cicsValue", PUBLIC, true);
+        FutureParser future = scoped("cicsValue", PUBLIC, false);
         cicsValueParser = future;
         future.setParser(
           sequence(
@@ -6435,7 +6435,10 @@ public class CobolGrammar extends CobolBaseGrammar {
               keyword("DFHRESP")
             ),
             literal("("),
-            justAName(),
+            choice(
+              justAName(),
+              keyword()
+            ),
             literal(")")
           )
         );
@@ -20961,7 +20964,10 @@ public class CobolGrammar extends CobolBaseGrammar {
             sequence(
               identifier(),
               not(
-                moreArithmeticOp()
+                choice(
+                  moreArithmeticOp(),
+                  literal("(")
+                )
               )
             ),
             sequence(
@@ -20970,6 +20976,7 @@ public class CobolGrammar extends CobolBaseGrammar {
                 moreArithmeticOp()
               )
             ),
+            cicsValue(),
             arithmeticExpression()
           )
         );
