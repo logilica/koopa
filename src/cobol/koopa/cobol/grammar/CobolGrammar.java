@@ -10014,6 +10014,18 @@ public class CobolGrammar extends CobolBaseGrammar {
                   continuationOfStatement()
                 )
               ),
+              optional(
+                sequence(
+                  not(
+                    literal(".")
+                  ),
+                  as("unknown",
+                    skipto(
+                      literal(".")
+                    )
+                  )
+                )
+              ),
               literal(".")
             ),
             sequence(
