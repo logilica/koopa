@@ -10015,6 +10015,29 @@ public class CobolGrammar extends CobolBaseGrammar {
                 )
               ),
               literal(".")
+            ),
+            sequence(
+              not(
+                choice(
+                  sequence(
+                    paragraphName(),
+                    literal(".")
+                  ),
+                  sequence(
+                    sectionName(),
+                    keyword("SECTION")
+                  )
+                )
+              ),
+              as("unknown",
+                sequence(
+                  justAName(),
+                  skipto(
+                    literal(".")
+                  )
+                )
+              ),
+              literal(".")
             )
           )
         );

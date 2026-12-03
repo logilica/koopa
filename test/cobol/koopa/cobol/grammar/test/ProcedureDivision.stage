@@ -16,6 +16,13 @@ target sentence;
 +[ ADD A TO B
    DISPLAY B . ]
 
+# An unrecognised sentence is skipped up to its period
++[ FROBNICATE 'X' USING A B . ]
+
+-[ PARAGRAPH . ]
+
+-[ MAIN SECTION . ]
+
 
 target paragraphName;
 

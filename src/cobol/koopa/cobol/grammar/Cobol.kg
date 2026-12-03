@@ -2251,6 +2251,8 @@ def sentence =
     ( .
     | compilerStatement
     | statement (statement | compilerStatement | continuationOfStatement)* .
+    | (%not (paragraphName . | sectionName SECTION))
+      (unknown: justAName --> .) .
     )
 end
 
