@@ -162,3 +162,14 @@ target ifStatement;
    END-IF ]
 
 -[ IF 1 < 2 ]
+
+# Unrecognised text after the condition is skipped up to the then branch
++[ IF A $LT B
+     DISPLAY GOOD
+   ELSE
+     DISPLAY BAD
+   END-IF ]
+
++[ IF A $LT B THEN
+     DISPLAY GOOD
+   END-IF ]

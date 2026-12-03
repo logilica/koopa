@@ -14626,6 +14626,24 @@ public class CobolGrammar extends CobolBaseGrammar {
           sequence(
             keyword("IF"),
             condition(),
+            optional(
+              sequence(
+                not(
+                  choice(
+                    keyword("THEN"),
+                    somethingFollowingAStatement()
+                  )
+                ),
+                as("unknown",
+                  skipto(
+                    choice(
+                      keyword("THEN"),
+                      somethingFollowingAStatement()
+                    )
+                  )
+                )
+              )
+            ),
             thenBranch(),
             optional(
               elseBranch()

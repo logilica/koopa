@@ -3460,6 +3460,8 @@ end
 
 def ifStatement =
     IF condition
+      [ (%not (THEN | somethingFollowingAStatement))
+        (unknown: --> (THEN | somethingFollowingAStatement)) ]
       thenBranch
       [elseBranch]
     [`end : END-IF]
